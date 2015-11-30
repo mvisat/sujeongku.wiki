@@ -1,80 +1,103 @@
+# Sujeongku Communication Protocol
 ### Login
 ##### Request
-`"action": "login",
-"nickname": "nickname"`
+    "action": "login",
+    "nickname": string
 ##### Response
-`"action": "login",
-"response": true|false,
-"id": <id>`
-
+    "action": "login",
+    "status": integer (success if > 0, already taken = 0, fail otherwise),
+    "id": id
+***
 ### Logout
 ##### Request
-`"action": "logout",
-"id": <id>`
+    "action": "logout",
+    "id": id
 ##### Response
-`"action": "logout",
-"response": true|false`
-
+    "action": "logout",
+    "status": integer (success if > 0, fail otherwise)
+***
 ### Room List
 ##### Request
-`"action": "roomlist"`
-
+    "action": "room_list"
 ##### Response
-`"action": "roomlist",
-"response": [list of room (id, name)]`
-
+    "action": "room_list",
+    "rooms": [{"id": id, "name": string}, ...]
+***
 ### Create
 ##### Request
-`"action": "create",
-"name": "<name>"`
-
+    "action": "create",
+    "name": string,
+    "size": integer >= 3
 ##### Response
-`"action": "create",
-"response": true|false`
-
+    "action": "create",
+    "status": integer (success if > 0, fail otherwise)
+***
 ### Join
 ##### Request
-`"action": "join",
-"id": <id>
-"roomid": <roomid>`
-
+    "action": "join",
+    "id": id,
+    "room_id": room_id
 ##### Response
-`"action": "join",
-"response": true|false`
-
-### Leave
-##### Request
-`"action": "leave",
-"id": <id>`
-
-##### Response
-`"action": "leave",
-"response": true|false`
-
+    "action": "join",
+    "status": integer (success if > 0, full if = 0, fail otherwise)
+***
 ### Spectate
 ##### Request
-`"action": "spectate",
-"id": <id>,
-"roomid": <roomid>`
-
+    "action": "spectate",
+    "id": id,
+    "room_id": room_id
 ##### Response
-`"action": "spectate",
-"response": true|false`
-
-### State
+    "action": "spectate",
+    "status": integer (success if > 0, fail otherwise)
+***
+### Leave
 ##### Request
-`"action": "state",
-"id": <id>`
-
+    "action": "leave",
+    "id": id
 ##### Response
-`"action": "state",
-"response": [turn: <id>, board: <board>, players: [list of players], spectators: [list of spectators]]`
-
+    "action": "leave",
+    "status": integer (success if > 0, fail otherwise)
+***
+### Player List
+##### Request
+##### Response
+    "action": "player_list",
+    "players": [{"id": id, "name": string}, ...]
+***
+### Spectator List
+##### Request
+##### Response
+    "action": "spectator_list",
+    "spectators": [{"id": id, "name": string}, ...]
+***
+### Game
+##### Request
+##### Response
+    "action": "game",
+    "status": integer (game is finished > 0, still playing if = 0, stopped because someone has disconnected < 0),
+    "turn": id,
+    "board": matrix of id (if unoccupied < 0, id otherwise)
+***
 ### Move
 ##### Request
-`"action": "move",
-"id": <id>`
-
+    "action": "move",
+    "id": id,
+    "row": 0 <= row < 20,
+    "column": 0 <= column < 20
 ##### Response
-`"action": "move",
-"response": true|false`
+***
+### Chat
+##### Request
+    "action": "chat",
+    "id": id,
+    "content": string
+##### Response
+    "action": "chat",
+    "sender": {"id": id, "name": string},
+    "content": string
+***
+### Exit
+##### Request
+    "action": "exit",
+    "id": id
+##### Response
