@@ -1,8 +1,12 @@
 # Sujeongku Communication Protocol
+Every packet that Sujeongku sends is a json-encoded string ends with a newline.
+
 ### Login
 ##### Request
+    {
     "action": "login",
-    "nickname": string
+    "name": string
+    }
 ##### Response
     "action": "login",
     "status": integer (success if > 0, already taken = 0, fail otherwise),
@@ -10,94 +14,127 @@
 ***
 ### Logout
 ##### Request
-    "action": "logout",
-    "id": id
+    {
+    "action": "logout"
+    }
 ##### Response
+    {
     "action": "logout",
     "status": integer (success if > 0, fail otherwise)
+    }
 ***
 ### Room List
 ##### Request
+    {
     "action": "room_list"
+    }
 ##### Response
+    {
     "action": "room_list",
-    "rooms": [{"id": id, "name": string}, ...]
+    "rooms": {id: (name, size, current size), ...}
+    }
 ***
 ### Create
 ##### Request
+    {
     "action": "create",
     "name": string,
-    "size": integer >= 3
+    "size": integer
+    }
 ##### Response
+    {
     "action": "create",
     "status": integer (success if > 0, fail otherwise)
+    }
 ***
 ### Join
 ##### Request
+    {
     "action": "join",
-    "id": id,
-    "room_id": room_id
+    "room_id": room id
+    }
 ##### Response
+    {
     "action": "join",
     "status": integer (success if > 0, full if = 0, fail otherwise)
+    }
 ***
 ### Spectate
 ##### Request
+    {
     "action": "spectate",
-    "id": id,
-    "room_id": room_id
+    "room_id": room id
+    }
 ##### Response
+    {
     "action": "spectate",
     "status": integer (success if > 0, fail otherwise)
+    }
 ***
 ### Leave
 ##### Request
+    {
     "action": "leave",
-    "id": id
+    }
 ##### Response
+    {
     "action": "leave",
     "status": integer (success if > 0, fail otherwise)
+    }
 ***
 ### Player List
 ##### Request
 ##### Response
+    {
     "action": "player_list",
     "players": [{"id": id, "name": string}, ...]
+    }
 ***
 ### Spectator List
 ##### Request
 ##### Response
+    {
     "action": "spectator_list",
     "spectators": [{"id": id, "name": string}, ...]
+    }
 ***
 ### Game
 ##### Request
 ##### Response
+    {
     "action": "game",
-    "status": integer (game is finished > 0, still playing if = 0, stopped because someone has disconnected < 0),
+    "status": integer (game status invalid = -1, not started = 0, still playing = 1, draw = 2, win = 3),
     "turn": id,
-    "board": matrix of id (if unoccupied < 0, id otherwise)
+    "board": matrix of id (if unoccupied < 0, id otherwise),
+    "winning_rows": [row 1, row 2, ...] (if someone has win),
+    "winning_columns": [column 1, column 2, ...] (if someone has win),
+    }
 ***
 ### Move
 ##### Request
+    {
     "action": "move",
-    "id": id,
     "row": 0 <= row < 20,
     "column": 0 <= column < 20
+    }
 ##### Response
 ***
 ### Chat
 ##### Request
+    {
     "action": "chat",
-    "id": id,
     "content": string
+    }
 ##### Response
+    {
     "action": "chat",
     "sender": {"id": id, "name": string},
     "content": string
+    }
 ***
 ### Exit
 ##### Request
-    "action": "exit",
-    "id": id
+    {
+    "action": "exit"
+    }
 ##### Response
